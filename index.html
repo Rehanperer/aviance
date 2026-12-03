@@ -561,7 +561,7 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
           <a href="#guarantee">Guarantee</a>
           <a href="#pricing">Pricing</a>
           <a href="#calculator">ROI calculator</a>
-          <a href="#faq">FAQ</a>
+          <a href="#faq">Questions</a>
           <a href="/results">Results</a>
           </div>
     <a href="#book" class="btn btn-p" data-book>Book a call →</a>
@@ -834,10 +834,10 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
 <section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-grid">
-      <div class="sec-idx"><b>04</b> / FAQ</div>
+      <div class="sec-idx"><b>04</b> / Questions</div>
       <div style="max-width:840px">
         <div style="margin-bottom:36px" class="rv">
-          <div class="eyebrow">FAQ</div>
+          <div class="eyebrow">Before you book</div>
           <h2 class="reveal">Questions we get asked most</h2>
         </div>
         <div class="rv">
@@ -877,7 +877,7 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
           <div class="door-tag">Your name here</div>
           <h3>Our first success stories are being written right now.</h3>
           <p>We're taking on our first clients. Book a call, pick your number, and if we miss it in month one we pay you double. If we hit it, your result goes here.</p>
-          <div class="door-row"><a href="#book" class="btn btn-red" data-book>Book a 30-minute call</a><a href="/results" class="door-more">See the results page &rarr;</a></div>
+          <div class="door-row"><a href="#book" class="btn btn-red" data-book>Book a 30-minute call</a><a href="/results" class="door-more">See the results &rarr;</a></div>
         </div>
       </div>
     </div>
@@ -932,9 +932,9 @@ var AVIANCE_STORIES = [];
         <a href="#calculator">ROI calculator</a>
         <a href="#pricing">Pricing</a>
         <a href="#process">Our process</a>
-        <a href="#faq">FAQ</a>
+        <a href="#faq">Questions</a>
         <a href="#guarantee">Guarantee</a>
-        <a href="/book" target="_blank" rel="noopener">Contact</a>
+        <a href="/book">Contact</a>
       </div>
     </div>
   </div>
@@ -2201,8 +2201,7 @@ var BOOKING = {
     var plan = (btn.getAttribute('data-plan') || (h ? h.textContent.trim() : '')).toLowerCase();
     var q = (/^(pilot|starter|growth|scale)$/.test(plan) ? ['plan=' + plan] : []).concat(src);
     btn.setAttribute('href', '/book' + (q.length ? '?' + q.join('&') : ''));
-    btn.setAttribute('target', '_blank');
-    btn.setAttribute('rel', 'noopener');
+    btn.removeAttribute('target');   /* booking opens in the same tab */
   });
   if (src.length) document.querySelectorAll('a[href="/book"]').forEach(function(a){ a.setAttribute('href', '/book?' + src.join('&')); });
 })();

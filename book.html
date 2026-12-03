@@ -417,6 +417,7 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
       <div class="bplan" id="bplan" hidden>
         <label for="bplanSel">You picked</label>
         <select id="bplanSel" class="tzsel">
+          <option value="pilot">The $500 Pilot &middot; 2 calls in 30 days &middot; $500 once</option>
           <option value="starter">Starter &middot; 5 calls a month &middot; $1,200/mo on 3 months</option>
           <option value="growth">Growth &middot; 10 calls a month &middot; $2,400/mo on 3 months</option>
           <option value="scale">Scale &middot; 15 calls a month &middot; $3,600/mo on 3 months</option>
@@ -607,7 +608,7 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
         <a href="/#process">Our process</a>
         <a href="/#faq">FAQ</a>
         <a href="/#guarantee">Guarantee</a>
-        <a href="/book" target="_blank" rel="noopener">Contact</a>
+        <a href="/book">Contact</a>
       </div>
     </div>
   </div>
@@ -1709,9 +1710,8 @@ var BOOKING = {
       name: cut(v.name, 120), email: mail ? mail.toLowerCase() : null, company: cut(v.company, 160),
       website: v.noSite ? null : cut(v.site, 300),
       role: cut(v.role, 120), sells: cut(v.what, 400),
-      /* The Pilot is retired: only these three may be sold, so only these three may be sent.
-         Old pilot rows stay in the database untouched. */
-      plan: /^(starter|growth|scale)$/.test(plan) ? plan : null,
+      /* The $500 Pilot and the three monthly plans are on sale; anything else is sent as no plan. */
+      plan: /^(pilot|starter|growth|scale)$/.test(plan) ? plan : null,
       budget: cut(v.deal, 120), current_lead_gen: cut(v.chan, 400), capacity: cut(v.cap, 120),
       phone: cut(v.phone, 40), tried_outbound: cut(v.tried, 400), goal: cut(v.goal, 600),
       call_at: v.slot.toISOString(), minutes: BOOKING.SLOT_MINS, timezone: cut(v.tz, 60),
@@ -1921,12 +1921,12 @@ var BOOKING = {
 
   /* ---- CTA buttons jump here ---------------------------------------- */
   /* the plan card the visitor came from (/book?plan=growth), if any */
-  /* A plan in the link is only honoured if it is one we still sell; anything else (including
-     an old ?plan=pilot link) falls through to "not chosen yet". */
-  var pickedPlan = (function(){ try{ var p=(new URLSearchParams(location.search).get('plan')||'').toLowerCase(); return /^(starter|growth|scale)$/.test(p)?p:null; }catch(e){ return null; } })();
+  /* A plan in the link is only honoured if it is one we sell; anything else falls through to "not chosen yet". */
+  var pickedPlan = (function(){ try{ var p=(new URLSearchParams(location.search).get('plan')||'').toLowerCase(); return /^(pilot|starter|growth|scale)$/.test(p)?p:null; }catch(e){ return null; } })();
 
   /* what each option is, in the same words as the pricing page */
   var PLANINFO = {
+    pilot  : {name:'The $500 Pilot', calls:'2 booked sales calls within 30 days of launch', price:'$500', per:' once', full:'one payment, nothing renews', line:'2 booked sales calls within 30 days &middot; $500 once', sub:'Miss: $1,000 back &middot; move to a plan within 30 days and the $500 comes off', back:'$1,000 back', miss:'Fewer than 2 calls in 30 days: $1,000 back &middot; the $500 comes off a plan if you move within 30 days'},
     starter: {name:'Starter', calls:'5 guaranteed booked calls a month',  price:'$1,200', per:'/mo on a 3-month term', full:'$1,500/mo month-to-month', line:'5 guaranteed booked calls a month &middot; $1,500/mo, or $1,200/mo on a 3-month plan', sub:'Miss in month one: $3,000 back ($2,400 on the 3-month plan) &middot; full refund any month after', back:'$2,400 back on a 3-month term, $3,000 month-to-month'},
     growth : {name:'Growth',  calls:'10 guaranteed booked calls a month', price:'$2,400', per:'/mo on a 3-month term', full:'$3,000/mo month-to-month', line:'10 guaranteed booked calls a month &middot; $3,000/mo, or $2,400/mo on a 3-month plan', sub:'Miss in month one: $6,000 back ($4,800 on the 3-month plan) &middot; full refund any month after', back:'$4,800 back on a 3-month term, $6,000 month-to-month'},
     scale  : {name:'Scale',   calls:'15 guaranteed booked calls a month', price:'$3,600', per:'/mo on a 3-month term', full:'$4,500/mo month-to-month', line:'15 guaranteed booked calls a month &middot; $4,500/mo, or $3,600/mo on a 3-month plan', sub:'Miss in month one: $9,000 back ($7,200 on the 3-month plan) &middot; full refund any month after', back:'$7,200 back on a 3-month term, $9,000 month-to-month'}
@@ -1947,7 +1947,7 @@ var BOOKING = {
     if(sum){
       sum.innerHTML = P
         ? '<b>'+P.name+'</b><span class="bps-price">'+P.price+'<i>'+P.per+'</i></span>'
-          + '<span class="bps-sub">'+P.calls+' &middot; '+P.full+'<br>Missed in month one: '+P.back+' &middot; full refund any month after</span>'
+          + '<span class="bps-sub">'+P.calls+' &middot; '+P.full+'<br>'+(P.miss || ('Missed in month one: '+P.back+' &middot; full refund any month after'))+'</span>'
         : '';
       sum.hidden = !P;
     }
@@ -2161,9 +2161,8 @@ var BOOKING = {
     var card = btn.closest && btn.closest('.price');
     var h = card && card.querySelector('h3');
     var plan = h ? h.textContent.trim().toLowerCase() : '';
-    btn.setAttribute('href', '/book' + (/^(starter|growth|scale)$/.test(plan) ? '?plan=' + plan : ''));
-    btn.setAttribute('target', '_blank');
-    btn.setAttribute('rel', 'noopener');
+    btn.setAttribute('href', '/book' + (/^(pilot|starter|growth|scale)$/.test(plan) ? '?plan=' + plan : ''));
+    btn.removeAttribute('target');   /* booking opens in the same tab */
   });
 })();
 </script>
@@ -2201,8 +2200,14 @@ function bookStep(n){
   });
   if(back) back.addEventListener('click',function(){ window.__bookConfirmed=false; bookStep(1); });
   /* once the success page is up, put the button back for next time */
-  window.__bookDone = function(){ busy(false); };
+  window.__bookDone = function(){
+    busy(false);
+    /* and tell the hub this one went all the way through, so the owner's Live
+       screen shows a booking rather than somebody still deciding */
+    try { if (typeof window.avBeacon === 'function') window.avBeacon('booked'); } catch (e) {}
+  };
 })();
 </script>
+<script src="/beacon.js" defer></script>
 </body>
 </html>
