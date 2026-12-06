@@ -289,3 +289,6 @@ footer a:hover{color:var(--red)}
 .ledger-top .in b,.ledger-top .out b{font-size:clamp(28px,2.9vw,42px);overflow-wrap:anywhere}
 .toc a.btn{display:flex;color:#fff;border-top:1px solid var(--ink);padding:14px 18px;font-size:12px}
 .toc a.btn:hover{color:#fff}
+
+.r-hero.solo .wrap{grid-template-columns:1fr}
+.r-hero.solo .lede{max-width:62ch}

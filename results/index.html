@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Results — Aviance clients, their calls, and what those calls turned into</title>
-<meta name="description" content="Aviance client results: how many sales calls were booked, how fast, and what they closed. Every case study written up in full.">
+<title>Results — receipts, not promises | Aviance</title>
+<meta name="description" content="What every Aviance client paid, the sales calls we booked for it, and what those calls closed. Every case study written up in full.">
 <link rel="canonical" href="https://www.aviance.online/results">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aviance">
-<meta property="og:title" content="Results — what Aviance clients booked, and closed">
+<meta property="og:title" content="Receipts, not promises — Aviance results">
 <meta property="og:description" content="Calls booked, how fast, and what they turned into. Every case study written up in full.">
 <meta property="og:url" content="https://www.aviance.online/results">
 <meta property="og:image" content="https://www.aviance.online/preview.png">
@@ -42,13 +42,12 @@
 </nav>
 
 <main>
-  <section class="r-hero dark"><div class="wrap">
+  <section class="r-hero dark solo"><div class="wrap">
     <div>
       <div class="eyebrow">Results</div>
-      <h1>We're only as good as our clients' <em>calendars.</em></h1>
-      <p class="lede" style="margin-top:30px">Every client, side by side: what they paid us, the calls we booked and what those calls turned into. Click any one for the full case study.</p>
+      <h1>Receipts, <em>not promises.</em></h1>
+      <p class="lede" style="margin-top:30px">Most agencies show you logos. We show you the invoice next to the revenue: what every client paid us, the calls we booked for it, and what those calls closed. Down to the dollar.</p>
     </div>
-    <div class="totals-d" id="totals"></div>
   </div></section>
 
   <section class="wall-o" id="work"><div class="wrap">
@@ -101,7 +100,6 @@
   var href = function(s){ return '/results/story?c=' + encodeURIComponent(s.slug); };
   var put = function(id, html){ var el = document.getElementById(id); if (el) el.insertAdjacentHTML('beforeend', html); };
 
-  put('totals', T.map(function(t){ return '<div><b>' + esc(t.n) + '</b><span>' + esc(t.l) + '</span></div>'; }).join(''));
 
   /* every client, side by side: two rows of three */
   put('cards', S.map(function(s, i){
