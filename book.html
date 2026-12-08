@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Book a 30-minute call — Aviance</title>
-<meta name="description" content="Qualified sales meetings for B2B teams. Start with a $1,000 Launch Month: live by day 14, or double your money back. The $1,000 transfers to any plan.">
+<meta name="description" content="Qualified sales meetings for B2B teams. Start with a $1,000 Launch Month that finds the copy your market replies to, live by day 14. The $1,000 transfers to any plan.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aviance">
 <meta property="og:title" content="Aviance — Qualified sales meetings for B2B teams">
-<meta property="og:description" content="Qualified sales meetings for B2B teams. Start with a $1,000 Launch Month: live by day 14, or double your money back. The $1,000 transfers to any plan.">
+<meta property="og:description" content="Qualified sales meetings for B2B teams. Start with a $1,000 Launch Month that finds the copy your market replies to, live by day 14. The $1,000 transfers to any plan.">
 <meta property="og:url" content="https://www.aviance.online/book">
 <meta property="og:image" content="https://www.aviance.online/preview.png">
 <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Aviance — qualified sales meetings for B2B teams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aviance — Qualified sales meetings for B2B teams">
-<meta name="twitter:description" content="Qualified sales meetings for B2B teams. Start with a $1,000 Launch Month: live by day 14, or double your money back. The $1,000 transfers to any plan.">
+<meta name="twitter:description" content="Qualified sales meetings for B2B teams. Start with a $1,000 Launch Month that finds the copy your market replies to, live by day 14. The $1,000 transfers to any plan.">
 <meta name="twitter:image" content="https://www.aviance.online/preview.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -407,12 +407,12 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
       <p class="lead" id="blead">Thirty minutes to hear what you sell, tell you honestly whether cold email fits it, and plan your Launch Month.</p>
 
       <!-- The guarantees, in front of anyone one click from booking.
-           Launch Month: live by day 14 or double back (it does NOT guarantee meetings).
-           Monthly plans: miss the number in the first paid month -> double back; any later month -> refunded in full. -->
+           Launch Month: live by day 14 (it does NOT guarantee meetings). No refund wording on this page.
+           -->
       <div class="bguar">
         <p class="bguar-k">Every client starts with the Launch Month</p>
-        <p class="bguar-h">$1,000, 30 days. Campaigns live by day 14, or <em>double your money back</em>.</p>
-        <p class="bguar-p">In 30 days we find the copy your buyers reply to, and the monthly number we'll commit to. Continue on any plan and <b>the $1,000 is credited to your first month</b>. On a monthly plan, miss that number in the first paid month and we refund double; miss it in any later month and that month is refunded in full.</p>
+        <p class="bguar-h">$1,000, 30 days. We find <em>the copy your buyers reply to</em>.</p>
+        <p class="bguar-p">Campaigns go live by day 14. At day 30 you get the winning copy and the monthly number we'll commit to. Continue on any plan and <b>the $1,000 is credited to your first month</b>.</p>
       </div>
 
       <!-- what they picked on the homepage (/book?plan=test|core|growth|enterprise; old pilot|starter|scale links still work).
@@ -447,7 +447,7 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
             </div>
         <div class="tm-grid">
           <div><span>01</span><h4>They'll tell you the truth</h4><p>If cold email isn't right for your offer, you'll hear it on the call.</p></div>
-          <div><span>02</span><h4>Their word is backed by our money</h4><p>Launch Month: live by day 14, or double your money back. Monthly plans: miss the number in the first paid month and we refund double; any later month, refunded in full.</p></div>
+          <div><span>02</span><h4>Their word is in writing</h4><p>The day-14 launch and your monthly meeting number are written into your agreement before you pay anything.</p></div>
           <div><span>03</span><h4>They do the work</h4><p>The team you meet builds your list, writes your copy and books your meetings.</p></div>
             </div>
         <div class="tm-go">
@@ -1885,7 +1885,7 @@ var BOOKING = {
         ? '<b>'+PP.name+'</b> &middot; '+PP.line+' <span>'+PP.sub+'</span>'
         : SP
         ? '<b>We\'ll help you choose on the call</b><br>You start with the Launch Month ($1,000, 30 days). Suggested from your answers after it: '+SP.name+' &middot; '+SP.line+' <span>'+SP.sub+'</span>'
-        : '<b>We\'ll help you choose on the call</b><br>You start with the Launch Month ($1,000, 30 days), then 10, 20 or 40+ meetings a month <span>Launch Month: live by day 14 or double your money back &middot; monthly plans: miss the number in the first paid month, double back; later months, refunded in full</span>';
+        : '<b>We\'ll help you choose on the call</b><br>You start with the Launch Month ($1,000, 30 days), then 10, 20 or 40+ meetings a month <span>Launch Month: live by day 14 &middot; the $1,000 is credited to your first month</span>';
     }
     var ta = document.getElementById('tmAns');
     if(ta){
@@ -1914,18 +1914,18 @@ var BOOKING = {
   /* what each option is, in the same words as the homepage. Keys are the internal ones; only .name is shown. */
   var PLANINFO = {
     pilot  : {name:'Launch Month', calls:'30 days &middot; we find your perfect copy', price:'$1,000', per:' once',
-              full:'live by day 14 or double your money back', line:'30 days &middot; we find the copy your buyers reply to &middot; $1,000 once',
-              sub:'Live by day 14 or double your money back &middot; $1,000 credited to any plan',
-              miss:'$1,000 once &middot; we find your perfect copy &middot; live by day 14 or double your money back &middot; $1,000 credited to any plan'},
+              full:'live by day 14', line:'30 days &middot; we find the copy your buyers reply to &middot; $1,000 once',
+              sub:'Live by day 14 &middot; $1,000 credited to any plan',
+              miss:'$1,000 once &middot; we find your perfect copy &middot; live by day 14 &middot; $1,000 credited to any plan'},
     starter: {name:'Core', calls:'10 qualified meetings a month', price:'$3,500', per:'/mo',
               full:'$3,150/mo on 3 months &middot; $350 per meeting', line:'10 qualified meetings a month &middot; $3,500/mo, or $3,150/mo on 3 months',
-              sub:'Miss the number in the first paid month: double back &middot; later months: refunded in full'},
+              sub:'Your monthly number is set from your Launch Month data'},
     growth : {name:'Growth', calls:'20 qualified meetings a month', price:'$6,000', per:'/mo',
               full:'$5,400/mo on 3 months &middot; $300 per meeting', line:'20 qualified meetings a month &middot; $6,000/mo, or $5,400/mo on 3 months',
-              sub:'Miss the number in the first paid month: double back &middot; later months: refunded in full'},
+              sub:'Your monthly number is set from your Launch Month data'},
     scale  : {name:'Enterprise', calls:'40+ qualified meetings a month', price:'from $11,000', per:'/mo',
               full:'from $9,900/mo on 3 months &middot; $275 per meeting', line:'40+ qualified meetings a month &middot; from $11,000/mo, or from $9,900/mo on 3 months',
-              sub:'Miss the number in the first paid month: double back &middot; later months: refunded in full'}
+              sub:'Your monthly number is set from your Launch Month data'}
   };
 
   var LEAD_DEFAULT = (document.getElementById('blead')||{}).innerHTML || '';
@@ -1947,7 +1947,7 @@ var BOOKING = {
           + '<span class="bps-sub">'+(P.miss || (P.calls+' &middot; '+P.full+'<br>Starts with the Launch Month &middot; the $1,000 is credited to your first month'))+'</span>'
         /* nothing picked: every client starts with the Launch Month */
         : '<b>You start with the Launch Month</b><span class="bps-price">$1,000<i> once</i></span>'
-          + '<span class="bps-sub">30 days &middot; we find your perfect copy &middot; live by day 14 or double your money back<br>Then 10, 20 or 40+ meetings a month &middot; the $1,000 is credited to your first month</span>';
+          + '<span class="bps-sub">30 days &middot; we find your perfect copy &middot; live by day 14<br>Then 10, 20 or 40+ meetings a month &middot; the $1,000 is credited to your first month</span>';
       sum.hidden = false;
     }
     box.hidden = false;
