@@ -379,6 +379,33 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Aviance","url":"https://www.aviance.online/","logo":"https://www.aviance.online/icon-512.png","image":"https://www.aviance.online/preview.png","email":"aviancelk@gmail.com","description":"Qualified sales meetings for B2B teams. Every client starts with a 30-day Launch Month."}
 </script>
+<style id="clean-v1">
+/* booking page, decluttered: one compact plan line, no state list, no big summary box */
+.bplan{margin:18px auto 18px}
+.bplan-sum{display:none!important}
+.tzhint{display:none!important}
+.book-page .cta-box .lead{margin-bottom:6px}
+.bplan-note{font-size:11px}
+</style>
+<style id="cal-big">
+/* the calendar: wider, every slot of the day visible at once, bigger targets */
+.book-page .sched{max-width:1120px}
+.book-page .bsteps{max-width:1120px}
+.slotwrap{max-height:none!important;overflow:visible!important;padding:22px}
+.dayrow{overflow-x:auto}
+.day{flex:1 0 76px;min-width:76px;padding:15px 6px}
+.day span{font-size:22px}
+.slot{font-size:14px;padding:13px 4px}
+.hrow .slot{min-height:46px}
+@media(min-width:900px){
+  .slotwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:0 26px;align-items:start}
+  .slotgroup+.slotgroup{margin-top:0!important}
+  .slotgroup{min-width:0}
+  .slotgroup h4{font-size:11.5px;color:var(--ink);font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+  .hrow{grid-template-columns:48px repeat(2,minmax(0,1fr))}
+}
+@media(max-width:899px){.slotwrap{padding:16px}}
+</style>
 </head>
 <body>
 
@@ -404,30 +431,21 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
     <div class="cta-box rv">
       <div class="eyebrow" style="justify-content:center">Let's talk</div>
       <h2 class="reveal">Book a 30-minute call</h2>
-      <p class="lead" id="blead">Thirty minutes to hear what you sell, tell you honestly whether cold email fits it, and plan your Launch Month.</p>
-
-      <!-- The guarantees, in front of anyone one click from booking.
-           Launch Month: live by day 14 (it does NOT guarantee meetings). No refund wording on this page.
-           -->
-      <div class="bguar">
-        <p class="bguar-k">Every client starts with the Launch Month</p>
-        <p class="bguar-h">$1,000, 30 days. We find <em>the copy your buyers reply to</em>.</p>
-        <p class="bguar-p">Campaigns go live by day 14. At day 30 you get the winning copy and the monthly number we'll commit to. Continue on any plan and <b>the $1,000 is credited to your first month</b>.</p>
-      </div>
+      <p class="lead" id="blead">We hear what you sell, tell you honestly if cold email fits, and plan your Launch Month.</p>
 
       <!-- what they picked on the homepage (/book?plan=test|core|growth|enterprise; old pilot|starter|scale links still work).
            Option values are the internal keys the database accepts: pilot=Launch Month, starter=Core, growth=Growth, scale=Enterprise. -->
       <div class="bplan" id="bplan" hidden>
-        <label for="bplanSel">You picked</label>
+        <label for="bplanSel">Your plan</label>
         <select id="bplanSel" class="tzsel">
-          <option value="pilot">Launch Month &middot; $1,000 once &middot; 30 days</option>
-          <option value="starter">Core &middot; 10 meetings a month &middot; $3,500/mo</option>
-          <option value="growth">Growth &middot; 20 meetings a month &middot; $6,000/mo</option>
-          <option value="scale">Enterprise &middot; 40+ meetings a month &middot; from $11,000/mo</option>
-          <option value="">Not sure yet &middot; help me choose</option>
+          <option value="pilot">Launch Month &middot; $1,000 once</option>
+          <option value="starter">Core &middot; 10/mo &middot; $3,500</option>
+          <option value="growth">Growth &middot; 20/mo &middot; $6,000</option>
+          <option value="scale">Enterprise &middot; 40+/mo &middot; $11,000+</option>
+          <option value="">Not sure yet</option>
         </select>
         <div class="bplan-sum" id="bplanSum" hidden></div>
-        <span class="bplan-note" id="bplanNote">Every plan starts with the Launch Month. You can change this here, and again on the call. No payment is taken on this page.</span>
+        <span class="bplan-note" id="bplanNote">No payment here. You can change this on the call.</span>
       </div>
 
       <ol class="bsteps" id="bsteps" aria-label="Booking steps">
@@ -443,12 +461,7 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
         <div class="tm-head">
           <div class="tm-k">Who you're meeting</div>
               <h3 class="tm-h">Limethsith, Founder of Aviance</h3>
-              <p class="tm-who"><b style="color:var(--bg)">You'll speak with the person who runs your campaign</b> &mdash; not a booking agent reading a script. They'll have read your answers before you join, so the 30 minutes goes on your business.</p>
-            </div>
-        <div class="tm-grid">
-          <div><span>01</span><h4>They'll tell you the truth</h4><p>If cold email isn't right for your offer, you'll hear it on the call.</p></div>
-          <div><span>02</span><h4>Their word is in writing</h4><p>The day-14 launch and your monthly meeting number are written into your agreement before you pay anything.</p></div>
-          <div><span>03</span><h4>They do the work</h4><p>The team you meet builds your list, writes your copy and books your meetings.</p></div>
+              <p class="tm-who"><b style="color:var(--bg)">You'll speak with the person who runs your campaign</b> &mdash; and they'll have read your answers first.</p>
             </div>
         <div class="tm-go">
           <div><p class="tm-when" id="introWhen"></p><p class="tm-for" id="introFor" hidden></p><p><b>Happy with that?</b> Confirm and we'll email your calendar invite straight away. <button type="button" class="tm-back" id="bBack">Change the time</button></p></div>
@@ -575,7 +588,6 @@ footer{border-top:1px solid var(--ink);padding:56px 0 0}
         </div>
       </div>
 
-      <p class="mono cta-note">No pitch deck, no pressure &mdash; we will tell you on the call if outbound is wrong for your offer</p>
     </div>
   </div>
 </section>
